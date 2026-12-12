@@ -43,7 +43,7 @@ env:
 
 jobs:
   skip_duplicate_job:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       actions: write
       contents: read
@@ -51,7 +51,7 @@ jobs:
       should_skip: ${{ steps.skip_check.outputs.should_skip }}
     steps:
       - id: skip_check
-        uses: fkirc/skip-duplicate-actions@b974a9395958c231af965b70070979a577efa578 # v5.3.2
+        uses: fkirc/skip-duplicate-actions@68d9818f695f5790eaca026a4c1531c4985ccc4b # v5.3.3
         with:
           concurrent_skipping: "always"
           cancel_others: "false"
@@ -61,7 +61,7 @@ jobs:
   scheduled_defaults:
     if: needs.skip_duplicate_job.outputs.should_skip != 'true'
     needs: skip_duplicate_job
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
     outputs:
@@ -86,7 +86,7 @@ jobs:
   show_outputs:
     needs: ["skip_duplicate_job", "scheduled_defaults"]
     if: needs.skip_duplicate_job.outputs.should_skip != 'true'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     env:
       source_repo: ${{ needs.scheduled_defaults.outputs.source_repo }}
       source_branch: ${{ needs.scheduled_defaults.outputs.source_branch }}
@@ -170,7 +170,7 @@ jobs:
       cancel-in-progress: true
     permissions:
       actions: write
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     env:
       GH_TOKEN: "${{ secrets.AUTO_RERUN || github.token }}"
       github_repo: "" # To use ci-auto-rerun-failed-jobs.yml hosted in a remote repository else default to the current repository. Requires PAT token AUTO_RERUN
